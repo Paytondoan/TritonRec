@@ -1,0 +1,321 @@
+body {
+  margin: 0;
+  background-color: #fff;
+  background-image: radial-gradient(#cfcfe0 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  animation: grid-move 6s linear infinite;
+}
+
+@keyframes grid-move {
+  from { background-position: 0 0; }
+  to   { background-position: 24px 24px; }
+}
+
+.bubbles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.7;
+  will-change: transform;
+  animation: float 10s ease-in-out infinite alternate;
+}
+
+
+.pink { background: radial-gradient(circle, #ff9ccf 0%, rgba(255, 156, 207, 0) 70%); }
+.teal { background: radial-gradient(circle, #6ee6d4 0%, rgba(110, 230, 212, 0) 70%); }
+
+
+.b1 { width: 500px; height: 500px; top: -5%;  left: -5%;  animation-duration: 9s; }
+.b2 { width: 400px; height: 400px; top: 10%;  right: 0;   animation-duration: 12s; animation-delay: -3s; }
+.b3 { width: 300px; height: 300px; top: 45%;  left: 35%;  animation-duration: 14s; animation-delay: -6s; }
+.b4 { width: 450px; height: 450px; bottom: 0; left: 5%;   animation-duration: 11s; animation-delay: -2s; }
+.b5 { width: 350px; height: 350px; bottom: 5%; right: 10%; animation-duration: 13s; animation-delay: -8s; }
+.b6 { width: 250px; height: 250px; top: 30%;  left: 15%;  animation-duration: 10s; animation-delay: -5s; }
+
+@keyframes float {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(120px, -80px) scale(1.15); }
+  66%  { transform: translate(-90px, 70px) scale(0.9); }
+  100% { transform: translate(70px, 100px) scale(1.05); }
+}
+
+
+
+.snap {
+  min-height: 100vh;  
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;       
+  box-sizing: border-box;
+  padding: 2rem 0;
+}
+
+.snap:last-of-type {
+  min-height: 100vh;
+}
+
+* {
+  cursor: none;      
+}
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;         
+  pointer-events: none;     
+}
+
+.cursor img {
+  display: block;
+  width: 26px;
+  image-rendering: pixelated; 
+  animation: cursor-float 1.6s ease-in-out infinite;
+    filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes cursor-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-4px) rotate(-6deg); }
+}
+
+.top{
+    font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 500;
+  max-width: 900px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  padding-left: 2rem;
+  color: #1a1a1a;;
+}
+
+
+.info-grid {
+  display: grid;
+  grid-auto-flow: column;         
+  grid-auto-columns: auto;             
+  grid-template-rows: auto auto auto;  
+  margin: 0 2rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  background: #fff;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.info-item {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;  
+  align-content: start;
+  padding: 1.5rem;
+}
+
+.info-item + .info-item {
+  border-left: 1px solid #e5e5e5;
+}
+
+.info-item p {
+  margin: 0;
+}
+
+.info-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #555;
+  margin-bottom: 1rem !important;
+}
+
+.info-label svg {
+  width: 16px;
+  height: 16px;
+}
+
+
+.info-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.info-cap {
+  color: #888;
+  margin-top: 0.25rem !important;
+}
+
+.prototype {
+  display: block;
+  width: 250px;
+  margin: 2rem auto;
+   border: 10px solid #111;
+  border-radius: 47px;
+ box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;      
+  gap: 0.4rem;
+  margin: 1.5rem 0 0 2rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1a1a1a;
+  text-decoration: none;   
+  transition: transform 0.2s;
+  position: sticky;
+  z-index: 100;
+  top: 1.5rem;
+}
+
+.back-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.back-btn:hover {
+  transform: translateX(-3px);
+}
+
+h2{
+      font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.75rem;
+  font-weight: 500;
+  max-width: 900px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  padding-left: 2rem;
+  color: #1a1a1a;;
+    margin-bottom: 0.75rem;
+}
+
+.overview{
+      font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  max-width: 1000px;
+  line-height: 1.05;
+  padding-left: 2rem;
+  color: #555;;
+    margin-top: 0;
+  line-height: 1.5;
+}
+
+.image-row {
+  display: flex;
+  gap: 1.5rem;         
+  margin: 2rem;         
+}
+
+.image-row img {            
+  min-width: 0;        
+  height: auto;
+  border-radius: 40px; 
+  width: 200px; 
+}
+
+
+.video-zoom {
+  box-sizing: border-box;
+  width: 250px;
+  margin: 2rem auto;
+  border: 10px solid #111;
+  border-radius: 47px;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.video-zoom video {
+  display: block;
+  width: 100%;
+  transform-origin: 5% 100%;     
+  transition: transform 0.6s ease;
+  will-change: transform;
+}
+
+.video-zoom video.zoomed {
+  transform: scale(1.4);
+}
+
+
+.segment{
+  font-family: "Plus Jakarta Sans",sans-serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  max-width: 900px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  padding-left: 2rem;
+  color: #1a1a1a;;
+}
+
+.proto-row {
+  display: flex;
+  justify-content: center;   
+  align-items: center;       
+  gap: 3rem;      
+  margin: 2rem;
+}
+
+.proto-row .prototype {
+  margin: 0;      
+}
+
+.proto-img {
+  width: 250px;           
+    border: 10px solid #111;  
+  border-radius: 47px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.prototype,
+.proto-img,
+.video-zoom,
+.image-row img {
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+}
+
+.prototype:hover,
+.proto-img:hover,
+.video-zoom:hover,
+.image-row img:hover {
+  transform: perspective(1000px) rotateY(-12deg) rotateX(6deg) scale(1.03);
+  box-shadow: -20px 30px 80px rgba(255, 100, 196, 0.347);
+}
+
+.prototype {
+  width: min(250px, 27vh);
+  
+}
+
+.proto-img {
+  width: min(250px, 27vh);
+  
+}
+
+.video-zoom {
+  width: min(250px, 27vh);
+  
+}
+
+@media (max-width: 700px) {
+  .proto-row { flex-direction: column; }
+}
+
